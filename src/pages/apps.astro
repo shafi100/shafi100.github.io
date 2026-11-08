@@ -1,0 +1,75 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { apps } from '../data/apps';
+---
+
+<BaseLayout title="Apps — Md Abdullahil Shafi" description="Apps I've built — each with a short description and a link.">
+  <article>
+    <header>
+      <h1 class="text-4xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">Apps</h1>
+      <p class="mt-4 max-w-2xl text-lg leading-relaxed text-zinc-600 dark:text-zinc-400">
+        Apps I've built — a short description and a link for each.
+      </p>
+    </header>
+
+    {
+      apps.length > 0 ? (
+        <div class="mt-10 grid gap-4 sm:grid-cols-2">
+          {apps.map((app) => {
+            const external = app.url.startsWith('http');
+            return (
+              <a
+                href={app.url}
+                target={external ? '_blank' : undefined}
+                rel={external ? 'noopener noreferrer' : undefined}
+                class="group flex flex-col rounded-xl border border-zinc-200 bg-white p-5 transition-all hover:-translate-y-0.5 hover:border-accent-500/50 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-accent-400/50"
+              >
+                {app.image && (
+                  <img
+                    src={app.image}
+                    alt={`${app.name} screenshot`}
+                    loading="lazy"
+                    decoding="async"
+                    class="mb-4 aspect-video w-full rounded-lg border border-zinc-200 object-cover dark:border-zinc-800"
+                  />
+                )}
+                <div class="flex items-center gap-3">
+                  {!app.image && (
+                    <span
+                      aria-hidden="true"
+                      class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent-600/10 text-lg font-bold text-accent-600 dark:bg-accent-400/10 dark:text-accent-400"
+                    >
+                      {app.name.charAt(0)}
+                    </span>
+                  )}
+                  <h2 class="text-lg font-semibold text-zinc-900 group-hover:text-accent-600 dark:text-zinc-100 dark:group-hover:text-accent-400">
+                    {app.name}
+                  </h2>
+                  {external && (
+                    <svg
+                      class="ml-auto h-4 w-4 shrink-0 text-zinc-400 transition-colors group-hover:text-accent-600 dark:group-hover:text-accent-400"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M7 17 17 7M7 7h10v10" />
+                    </svg>
+                  )}
+                </div>
+                <p class="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{app.description}</p>
+              </a>
+            );
+          })}
+        </div>
+      ) : (
+        <p class="mt-10 rounded-xl border border-dashed border-zinc-300 p-6 text-center text-zinc-600 dark:border-zinc-700 dark:text-zinc-400">
+          Nothing here yet — apps will show up as they're ready to share.
+        </p>
+      )
+    }
+  </article>
+</BaseLayout>

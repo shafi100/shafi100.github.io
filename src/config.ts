@@ -11,11 +11,14 @@ export const SITE = {
   /** short status line for the homepage hero and CV header */
   availability:
     'Open to senior/staff/lead engineering, platform and technical-lead roles — happy to talk founding-engineer journeys',
+  /** chip-length version for the homepage hero pill */
+  availabilityShort: 'Open to senior / staff / lead engineering roles',
 } as const;
 
 export const NAV = [
   { label: 'Work', href: '/work/' },
   { label: 'Products', href: '/products/' },
+  { label: 'Apps', href: '/apps/' },
   { label: 'About', href: '/about/' },
   { label: 'Blog', href: '/blog/' },
   { label: 'CV', href: '/cv/' },

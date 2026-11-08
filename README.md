@@ -34,6 +34,7 @@ Body in markdown.
 
 **Projects** — `src/data/projects.ts` (feeds the Products page: open-source list + client & platform work; there is no /projects/ page — it redirects here)
 **Products** — `src/data/products.ts` (add an object with `status: 'In development' | 'Coming soon'` to surface it in the pipeline section)
+**Apps** — `src/data/apps.ts` (each entry = name, short description, link; optional `image` — drop the file in `public/images/apps/` and reference it as `/images/apps/<file>`)
 **Experience** — `src/data/experience.ts` (the CV page; About tells the arc via the timeline, not role-by-role)
 **Skills (depth tiers)** — `src/data/skills.ts` (`Daily, deep → Strong → Working exposure → Growing`; the homepage links to the map, `coreSkills` feeds the CV)
 **Career highlights** — `src/data/highlights.ts` (llms-full.txt and the homepage Lighthouse row)
@@ -46,7 +47,7 @@ Body in markdown.
 The site is a proof funnel: the homepage triages in ~30s (status line, metric strip, five
 one-line proof rows, shipped/now, skills one-liner); `/work/`, `/products/` and `/cv/` carry the
 2–5-minute depth; blog and `llms-full.txt` are the long form. Nav is exactly
-Work · Products · About · Blog · CV.
+Work · Products · Apps · About · Blog · CV.
 
 Content rules (from `personal-website-plan.md`): facts come from `master-cv-main.md`; keep metrics
 coarse and employer-safe; "DataLake", never the internal codename; the third-party reporting tool is
