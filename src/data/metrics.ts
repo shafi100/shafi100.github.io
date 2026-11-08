@@ -19,7 +19,7 @@ export const metricsAsOf = 'October 2026';
  * before → after story belongs in the label, not the value.
  */
 export const impactMetrics: ImpactMetric[] = [
-  { value: 'Self-serve', label: 'report delivery — down from days-long engineering queues' },
+  { value: '0', label: 'engineering steps to generate a report — customers self-serve' },
   { value: '~2 min', label: 'to ship a template change, down from ½ a day' },
   { value: '20+ GB', label: 'largest report, streamed straight to S3', count: { to: 20, suffix: '+ GB' } },
   { value: '~2.5M', label: 'data-ingestion events per day' },

@@ -44,7 +44,7 @@ const jsonLd = [
 
 <BaseLayout title={`${study.title} — ${SITE.name}`} description={study.subtitle} jsonLd={jsonLd} markdownHref={`/work/${study.slug}.md`}>
   <article class="mx-auto max-w-3xl">
-    <a href="/work/" class="text-sm font-medium text-blue-600 hover:underline dark:text-blue-400">← All case studies</a>
+    <a href="/work/" class="text-sm font-medium text-accent-600 hover:underline dark:text-accent-400">← All case studies</a>
 
     <header class="mt-6">
       <p class="font-mono text-sm text-zinc-600 dark:text-zinc-400">
@@ -85,7 +85,7 @@ const jsonLd = [
         {
           study.did.map((item) => (
             <li class="flex gap-3 leading-relaxed text-zinc-700 dark:text-zinc-300">
-              <span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-500 dark:bg-blue-400" aria-hidden="true" />
+              <span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-500 dark:bg-accent-400" aria-hidden="true" />
               {item}
             </li>
           ))
@@ -128,7 +128,7 @@ const jsonLd = [
     <nav class="mt-12 flex flex-col gap-3 border-t border-zinc-200 pt-6 text-sm sm:flex-row sm:justify-between dark:border-zinc-800" aria-label="Case study pagination">
       {
         prev ? (
-          <a href={`/work/${prev.slug}/`} class="font-medium text-blue-600 hover:underline dark:text-blue-400">
+          <a href={`/work/${prev.slug}/`} class="font-medium text-accent-600 hover:underline dark:text-accent-400">
             ← {prev.title}
           </a>
         ) : (
@@ -137,7 +137,7 @@ const jsonLd = [
       }
       {
         next && (
-          <a href={`/work/${next.slug}/`} class="font-medium text-blue-600 hover:underline sm:text-right dark:text-blue-400">
+          <a href={`/work/${next.slug}/`} class="font-medium text-accent-600 hover:underline sm:text-right dark:text-accent-400">
             {next.title} →
           </a>
         )

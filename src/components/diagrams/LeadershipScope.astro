@@ -17,7 +17,7 @@ const recovery = ['Projects already missed', 'Priorities · ownership · hands-o
           <h3 class="text-sm font-bold uppercase tracking-wide text-zinc-900 dark:text-zinc-100">{cluster.label}</h3>
           <div class="mt-4 flex flex-wrap gap-1.5" role="img" aria-label={`${cluster.dots} dots representing ${cluster.size}`}>
             {Array.from({ length: cluster.dots }).map(() => (
-              <span class="h-3 w-3 rounded-full bg-blue-500/80 dark:bg-blue-400/80" aria-hidden="true" />
+              <span class="h-3 w-3 rounded-full bg-accent-500/80 dark:bg-accent-400/80" aria-hidden="true" />
             ))}
           </div>
           <p class="mt-3 text-sm font-medium text-zinc-600 dark:text-zinc-400">{cluster.size}</p>

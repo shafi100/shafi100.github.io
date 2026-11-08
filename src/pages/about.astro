@@ -5,6 +5,7 @@ import { education } from '../data/experience';
 import CareerTimeline from '../components/CareerTimeline.astro';
 import SkillsMap from '../components/SkillsMap.astro';
 import LighthouseRings from '../components/diagrams/LighthouseRings.astro';
+import IngestionFlow from '../components/diagrams/IngestionFlow.astro';
 
 const interests = [
   'SaaS product engineering',
@@ -38,30 +39,6 @@ const philosophy = [
 ];
 
 // ASCII diagram: platform systems designed & owned at TestReach (pure ASCII, monospace-safe)
-const platformDiagram = [
-  '+------------------------------------+',
-  '|  microservices (Node/TypeScript)   |',
-  '+------------------+-----------------+',
-  '                   |   type-safe ingestion library',
-  '                   |   (designed for engineers)',
-  '                   v',
-  '+------------------------------------+',
-  '|  SQS event queues                  |',
-  '|  retries / backoff / fairness      |',
-  '|  ~60% fewer processing failures    |',
-  '+------------------+-----------------+',
-  '                   v',
-  '+------------------------------------+',
-  '|  DataLake                          |',
-  '|  ~2-2.5M ingestion events / day    |',
-  '+------------------+-----------------+',
-  '                   v',
-  '+------------------------------------+     +--------------+',
-  '|  self-service reporting            |<----|  customers   |',
-  '|  templates ship in ~2 min, 20+ GB  |     +--------------+',
-  '|  streamed to S3, ~half the infra   |     self-serve, no',
-  '+------------------------------------+     engineering queue',
-];
 ---
 
 <BaseLayout title="About — Md Abdullahil Shafi" description="Senior software engineer and technical leader with about ten years building SaaS products, cloud-native backend systems, distributed platforms and engineering tooling.">
@@ -83,7 +60,7 @@ const platformDiagram = [
       <div class="mt-5 flex flex-wrap gap-1.5">
         {
           interests.map((interest) => (
-            <span class="rounded-full bg-blue-500/10 px-3 py-1 text-xs font-medium text-blue-700 dark:bg-blue-400/10 dark:text-blue-300">
+            <span class="rounded-full bg-accent-500/10 px-3 py-1 text-xs font-medium text-accent-700 dark:bg-accent-400/10 dark:text-accent-300">
               {interest}
             </span>
           ))
@@ -101,11 +78,14 @@ const platformDiagram = [
       <h2 class="text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">The systems I design &amp; own</h2>
       <p class="mt-2 max-w-2xl text-zinc-600 dark:text-zinc-400">
         A simplified view of how the platform systems I've designed and owned at TestReach fit
-        together — from service instrumentation up to customer self-service. The stories behind
-        these numbers are told in full in the{" "}
-        <a href="/work/" class="font-medium text-blue-600 hover:underline dark:text-blue-400">case studies</a>.
+        together — from service instrumentation through the queue into the DataLake. The
+        self-service reporting layer on top is diagrammed in the reporting case study. The stories
+        behind these numbers are told in full in the{" "}
+        <a href="/work/" class="font-medium text-accent-600 hover:underline dark:text-accent-400">case studies</a>.
       </p>
-      <pre class="mt-5 overflow-x-auto rounded-xl border border-zinc-200 bg-zinc-950 p-5 font-mono text-[11px] leading-relaxed text-zinc-300 sm:text-[13px] dark:border-zinc-800"><code>{platformDiagram.join('\n')}</code></pre>
+      <div class="mt-6 rounded-xl border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900">
+        <IngestionFlow />
+      </div>
     </section>
 
     <!-- Performance proof -->
@@ -165,7 +145,7 @@ const platformDiagram = [
     </section>
 
     <!-- Contact -->
-    <section class="mt-16 rounded-xl border border-blue-500/20 bg-blue-50 p-6 dark:border-blue-400/20 dark:bg-blue-950/40">
+    <section class="mt-16 rounded-xl border border-accent-500/20 bg-accent-50 p-6 dark:border-accent-400/20 dark:bg-accent-950/40">
       <h2 class="text-lg font-bold text-zinc-900 dark:text-zinc-100">Let's connect</h2>
       <p class="mt-2 text-zinc-600 dark:text-zinc-400">
         Open to senior/staff/lead engineering, platform architecture and technical-lead roles —
@@ -174,13 +154,13 @@ const platformDiagram = [
       <div class="mt-4 flex flex-wrap gap-3">
         <a
           href={`mailto:${SITE.email}`}
-          class="rounded-lg bg-blue-600 px-5 py-2.5 font-medium text-white transition-colors hover:bg-blue-700 dark:bg-blue-600 dark:hover:bg-blue-500"
+          class="rounded-lg bg-accent-600 px-5 py-2.5 font-medium text-white transition-colors hover:bg-accent-700 dark:bg-accent-600 dark:hover:bg-accent-500"
         >
           Email me
         </a>
         <a
           href="/cv/"
-          class="rounded-lg border border-zinc-300 px-5 py-2.5 font-medium text-zinc-700 transition-colors hover:border-blue-600 hover:text-blue-600 dark:border-zinc-700 dark:text-zinc-300 dark:hover:border-blue-400 dark:hover:text-blue-400"
+          class="rounded-lg border border-zinc-300 px-5 py-2.5 font-medium text-zinc-700 transition-colors hover:border-accent-600 hover:text-accent-600 dark:border-zinc-700 dark:text-zinc-300 dark:hover:border-accent-400 dark:hover:text-accent-400"
         >
           View résumé
         </a>

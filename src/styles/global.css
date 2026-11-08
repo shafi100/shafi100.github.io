@@ -1,40 +1,107 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
+/* self-hosted type: Space Grotesk (display + body) and JetBrains Mono
+   (labels, numerals, code). unicode-range keeps the fetch to latin only. */
+@import "@fontsource-variable/space-grotesk/wght.css";
+@import "@fontsource/jetbrains-mono/latin-400.css";
+@import "@fontsource/jetbrains-mono/latin-700.css";
+
 /* class-based dark mode (toggled on <html>) */
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-sans: "Space Grotesk Variable", "Space Grotesk Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "JetBrains Mono Fallback", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* accent: electric cobalt — one hue, carried everywhere.
+     Chroma values are kept inside the sRGB gamut at each lightness so every
+     renderer agrees on the color (out-of-gamut oklch gets gamut-mapped
+     differently across Chrome versions, which broke white-on-accent
+     contrast). Hue 262; blue primary sits at L 0.453 C 0.322. */
+  --color-accent-50: oklch(0.96 0.022 262);
+  --color-accent-100: oklch(0.91 0.045 262);
+  --color-accent-200: oklch(0.83 0.08 262);
+  --color-accent-300: oklch(0.75 0.12 262);
+  --color-accent-400: oklch(0.66 0.16 262);
+  --color-accent-500: oklch(0.57 0.2 262);
+  --color-accent-600: oklch(0.52 0.21 262);
+  --color-accent-700: oklch(0.46 0.19 262);
+  --color-accent-800: oklch(0.39 0.16 262);
+  --color-accent-900: oklch(0.33 0.13 262);
+  --color-accent-950: oklch(0.25 0.1 262);
+
+  /* monograph geometry: near-sharp corners throughout */
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 4px;
+  --radius-xl: 5px;
+  --radius-2xl: 6px;
+  --radius-3xl: 8px;
 }
 
 html {
   scroll-behavior: smooth;
 }
 
+/* metric-compatible fallbacks: while the webfonts load, the local stand-ins
+   are scaled to the same advance widths so the swap causes no layout shift
+   (ratios measured in-browser: SG 2931.7px vs fallback 2572.1px at 100px;
+   JBM 1980px vs 1986.8px). Fixed line-heights elsewhere keep boxes stable. */
+@font-face {
+  font-family: "Space Grotesk Fallback";
+  src: local("Helvetica Neue"), local("Arial"), local("Segoe UI"), local("Roboto");
+  size-adjust: 114%;
+}
+@font-face {
+  font-family: "JetBrains Mono Fallback";
+  src: local("Menlo"), local("Consolas"), local("SF Mono"), local("DejaVu Sans Mono");
+  size-adjust: 100.3%;
+}
+
 body {
   font-family: var(--font-sans);
-  line-height: 1.7;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* display sizes get the tight, engineered tracking */
+h1,
+h2 {
+  letter-spacing: -0.02em;
 }
 
 ::selection {
-  background-color: rgb(37 99 235 / 0.2);
+  background-color: oklch(0.57 0.2 262 / 0.25);
 }
 
 /* focus states for accessibility */
 *:focus-visible {
-  outline: 2px solid var(--color-blue-500);
+  outline: 2px solid var(--color-accent-500);
   outline-offset: 2px;
   border-radius: 2px;
+}
+
+/* mono section kicker: the repeated "01 — LABEL" voice of the redesign */
+.kicker {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* numerals read as data */
+.tabular {
+  font-variant-numeric: tabular-nums;
 }
 
 /* keep code blocks readable on both themes (shiki dual theme) */
 pre {
   overflow-x: auto;
   padding: 1rem 1.25rem;
-  border-radius: 0.75rem;
+  border-radius: 0.375rem;
   font-size: 0.875rem;
   line-height: 1.7;
 }
@@ -73,14 +140,14 @@ html:not(.dark) pre.astro-code span[style*="color:#E36209"] {
   width: 2px;
   background: linear-gradient(
     to bottom,
-    var(--color-blue-500),
+    var(--color-accent-500),
     var(--color-zinc-300)
   );
 }
 .dark .timeline::before {
   background: linear-gradient(
     to bottom,
-    var(--color-blue-400),
+    var(--color-accent-400),
     var(--color-zinc-700)
   );
 }

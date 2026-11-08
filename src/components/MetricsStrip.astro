@@ -4,22 +4,22 @@ import { impactMetrics, metricsAsOf, type ImpactMetric } from '../data/metrics';
 interface Props {
   metrics?: ImpactMetric[];
   showAsOf?: boolean;
+  /** kicker heading; pass e.g. "01 · Impact in numbers" for the numbered-section voice */
+  heading?: string;
 }
 
-const { metrics = impactMetrics, showAsOf = true } = Astro.props;
+const { metrics = impactMetrics, showAsOf = true, heading = 'Impact in numbers' } = Astro.props;
 ---
 
 <section aria-label="Selected impact metrics">
-  <div class="flex flex-wrap items-baseline justify-between gap-x-4">
-    <h2 class="text-xs font-semibold uppercase tracking-widest text-zinc-600 dark:text-zinc-400">
-      Impact in numbers
-    </h2>
+  <div class="flex flex-wrap items-baseline justify-between gap-x-4 border-t border-zinc-200 pt-4 dark:border-zinc-800">
+    <h2 class="kicker text-zinc-900 dark:text-zinc-100">{heading}</h2>
     {showAsOf && (
-      <span class="text-xs text-zinc-600 dark:text-zinc-400">as of {metricsAsOf}</span>
+      <span class="font-mono text-xs text-zinc-600 dark:text-zinc-400">as of {metricsAsOf}</span>
     )}
   </div>
   <dl
-    class="mt-4 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-zinc-200 pt-5 sm:grid-cols-3 sm:gap-y-8 lg:grid-cols-5 dark:border-zinc-800"
+    class="mt-5 grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-3 sm:gap-y-8 lg:grid-cols-5"
   >
     {
       metrics.map((metric) => (
@@ -28,7 +28,7 @@ const { metrics = impactMetrics, showAsOf = true } = Astro.props;
             {metric.label}
           </dt>
           <dd
-            class="order-1 whitespace-nowrap text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50"
+            class="tabular order-1 whitespace-nowrap font-mono text-[26px] font-bold leading-tight tracking-tight text-zinc-900 dark:text-zinc-50"
             data-count-to={metric.count?.to}
             data-prefix={metric.count?.prefix ?? ''}
             data-suffix={metric.count?.suffix ?? ''}

@@ -54,7 +54,7 @@ const stops = [
           <time class="block font-mono text-xs text-zinc-600 dark:text-zinc-400">{stop.period}</time>
           <h3 class="mt-2 font-semibold text-zinc-900 dark:text-zinc-100">{stop.place}</h3>
           <p class="mt-1 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{stop.detail}</p>
-          <p class="mt-2 text-xs font-semibold uppercase tracking-wide text-blue-600 dark:text-blue-400">
+          <p class="mt-2 text-xs font-semibold uppercase tracking-wide text-accent-600 dark:text-accent-400">
             {stop.scope}
           </p>
         </li>
@@ -63,9 +63,9 @@ const stops = [
   </ol>
   <p class="mt-6 text-sm text-zinc-600 dark:text-zinc-400">
     MyDokan, my own product, runs in parallel as an independent track — see{" "}
-    <a href="/products/" class="font-medium text-blue-600 hover:underline dark:text-blue-400">Products</a>.
+    <a href="/products/" class="font-medium text-accent-600 hover:underline dark:text-accent-400">Products</a>.
     Role-by-role detail, stacks and achievements live on the{" "}
-    <a href="/cv/" class="font-medium text-blue-600 hover:underline dark:text-blue-400">CV</a>.
+    <a href="/cv/" class="font-medium text-accent-600 hover:underline dark:text-accent-400">CV</a>.
   </p>
 </section>
 
@@ -122,10 +122,10 @@ const stops = [
     }
   }
   .stop.is-current .dot {
-    background: var(--color-blue-600);
+    background: var(--color-accent-600);
     box-shadow: 0 0 0 4px rgb(37 99 235 / 0.18);
   }
   :global(.dark) .stop.is-current .dot {
-    background: var(--color-blue-400);
+    background: var(--color-accent-400);
   }
 </style>

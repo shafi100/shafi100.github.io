@@ -38,12 +38,12 @@ const polyline = points.map((p) => `${p.x},${p.y}`).join(' ');
     <polyline
       points={polyline}
       fill="none"
-      class="stroke-blue-500 dark:stroke-blue-400"
+      class="stroke-accent-500 dark:stroke-accent-400"
       stroke-width="2.5"
       stroke-linejoin="round"
       stroke-linecap="round"
     />
-    {points.map((p) => <circle cx={p.x} cy={p.y} r="4.5" class="fill-blue-500 stroke-white dark:stroke-zinc-950" stroke-width="2" />)}
+    {points.map((p) => <circle cx={p.x} cy={p.y} r="4.5" class="fill-accent-500 stroke-white dark:stroke-zinc-950" stroke-width="2" />)}
     {points.map((p) => <text x={p.x} y={p.y - 10} text-anchor="middle" class="fill-zinc-500 text-[11px] dark:fill-zinc-400">{p.label}</text>)}
     {[1, 2, 3, 4, 5].map((n) => (
       <text x={90 + (n - 1) * 105} y="190" text-anchor="middle" class="fill-zinc-400 text-[10px] dark:fill-zinc-500">{`retry ${n}`}</text>

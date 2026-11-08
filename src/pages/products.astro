@@ -11,7 +11,7 @@ const pipeline = products.filter((p) => p.status !== 'Live');
 
 const statusStyles: Record<ProductStatus, string> = {
   Live: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300',
-  'In development': 'bg-blue-100 text-blue-800 dark:bg-blue-900/50 dark:text-blue-300',
+  'In development': 'bg-accent-100 text-accent-800 dark:bg-accent-900/50 dark:text-accent-300',
   'Coming soon': 'bg-zinc-200/70 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400',
 };
 
@@ -49,7 +49,7 @@ const clientWork = projects.filter((p) => p.category === 'Professional');
                 </span>
               )}
             </div>
-            <p class="mt-1 text-sm font-medium uppercase tracking-wide text-blue-600 dark:text-blue-400">
+            <p class="mt-1 text-sm font-medium uppercase tracking-wide text-accent-600 dark:text-accent-400">
               {product.role}
             </p>
             <p class="mt-4 max-w-3xl text-lg leading-relaxed text-zinc-700 dark:text-zinc-300">
@@ -67,7 +67,7 @@ const clientWork = projects.filter((p) => p.category === 'Professional');
                 <ul class="mt-3 space-y-2">
                   {product.ownership.map((area) => (
                     <li class="flex gap-2 leading-relaxed text-zinc-600 dark:text-zinc-400">
-                      <span class="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-blue-500 dark:bg-blue-400" aria-hidden="true" />
+                      <span class="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-accent-500 dark:bg-accent-400" aria-hidden="true" />
                       {area}
                     </li>
                   ))}
@@ -88,7 +88,7 @@ const clientWork = projects.filter((p) => p.category === 'Professional');
             <div class="mt-8 flex flex-wrap items-center gap-3 border-t border-zinc-200 pt-6 dark:border-zinc-800">
               <a
                 href={`mailto:${SITE.email}?subject=MyDokan%20access`}
-                class="rounded-lg bg-blue-600 px-5 py-2.5 font-medium text-white transition-colors hover:bg-blue-700 dark:bg-blue-600 dark:hover:bg-blue-500"
+                class="rounded-lg bg-accent-600 px-5 py-2.5 font-medium text-white transition-colors hover:bg-accent-700 dark:bg-accent-600 dark:hover:bg-accent-500"
               >
                 Email me for access
               </a>
@@ -114,13 +114,13 @@ const clientWork = projects.filter((p) => p.category === 'Professional');
       <p class="mt-2 max-w-3xl leading-relaxed text-zinc-600 dark:text-zinc-400">
         AI agents are part of my daily workflow — and when the tooling didn't exist, I built
         it.{" "}
-        <a href="https://github.com/shafi-/loop" target="_blank" rel="noopener noreferrer" class="font-medium text-blue-600 hover:underline dark:text-blue-400">loop</a>
+        <a href="https://github.com/shafi-/loop" target="_blank" rel="noopener noreferrer" class="font-medium text-accent-600 hover:underline dark:text-accent-400">loop</a>
         {" "}is a harness engine that runs work through discussion rooms with LLM personas, approval
         gates and a deterministic pipeline.{" "}
-        <a href="https://github.com/shafi-/portfolio" target="_blank" rel="noopener noreferrer" class="font-medium text-blue-600 hover:underline dark:text-blue-400">portfolio</a>
+        <a href="https://github.com/shafi-/portfolio" target="_blank" rel="noopener noreferrer" class="font-medium text-accent-600 hover:underline dark:text-accent-400">portfolio</a>
         {" "}is an MCP server that gives any agent a persistent memory of my whole project
         ecosystem —{" "}
-        <a href="/tools/" class="font-medium text-blue-600 hover:underline dark:text-blue-400">27 tools</a> covering
+        <a href="/tools/" class="font-medium text-accent-600 hover:underline dark:text-accent-400">27 tools</a> covering
         structure, dependencies, features and architecture across every local repository.
       </p>
       <div class="mt-6">
@@ -128,7 +128,7 @@ const clientWork = projects.filter((p) => p.category === 'Professional');
       </div>
       <p class="mt-4 text-sm text-zinc-600 dark:text-zinc-400">
         Full inventory and the interactive Jest Error Viewer live on the{" "}
-        <a href="/tools/" class="font-medium text-blue-600 hover:underline dark:text-blue-400">Tools page</a>.
+        <a href="/tools/" class="font-medium text-accent-600 hover:underline dark:text-accent-400">Tools page</a>.
       </p>
     </section>
 
@@ -168,10 +168,10 @@ const clientWork = projects.filter((p) => p.category === 'Professional');
               href={project.url}
               target="_blank"
               rel="noopener noreferrer"
-              class="group rounded-xl border border-zinc-200 bg-white p-6 transition-all hover:-translate-y-0.5 hover:border-blue-500/50 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-blue-400/50"
+              class="group rounded-xl border border-zinc-200 bg-white p-6 transition-all hover:-translate-y-0.5 hover:border-accent-500/50 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-accent-400/50"
             >
               <div class="flex items-start justify-between gap-3">
-                <h3 class="text-lg font-semibold text-zinc-900 group-hover:text-blue-600 dark:text-zinc-100 dark:group-hover:text-blue-400">
+                <h3 class="text-lg font-semibold text-zinc-900 group-hover:text-accent-600 dark:text-zinc-100 dark:group-hover:text-accent-400">
                   {project.name}
                 </h3>
                 {project.note && (
@@ -192,7 +192,7 @@ const clientWork = projects.filter((p) => p.category === 'Professional');
       <h2 class="text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">Client &amp; platform work</h2>
       <p class="mt-2 max-w-2xl text-zinc-600 dark:text-zinc-400">
         Shipped for employers — the platform stories behind TestReach are told in the{" "}
-        <a href="/work/" class="font-medium text-blue-600 hover:underline dark:text-blue-400">case studies</a>.
+        <a href="/work/" class="font-medium text-accent-600 hover:underline dark:text-accent-400">case studies</a>.
       </p>
       <ul class="mt-6 divide-y divide-zinc-200 rounded-xl border border-zinc-200 bg-white dark:divide-zinc-800 dark:border-zinc-800 dark:bg-zinc-900">
         {
@@ -205,12 +205,12 @@ const clientWork = projects.filter((p) => p.category === 'Professional');
                 class="group flex flex-col gap-2 p-5 transition-colors hover:bg-zinc-50 sm:flex-row sm:items-center sm:justify-between sm:gap-6 dark:hover:bg-zinc-800/50"
               >
                 <div>
-                  <h3 class="font-semibold text-zinc-900 group-hover:text-blue-600 dark:text-zinc-100 dark:group-hover:text-blue-400">
+                  <h3 class="font-semibold text-zinc-900 group-hover:text-accent-600 dark:text-zinc-100 dark:group-hover:text-accent-400">
                     {project.name}
                   </h3>
                   <p class="mt-1 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{project.description}</p>
                 </div>
-                <p class="shrink-0 text-xs font-semibold uppercase tracking-wide text-blue-600 dark:text-blue-400">
+                <p class="shrink-0 text-xs font-semibold uppercase tracking-wide text-accent-600 dark:text-accent-400">
                   {project.role}
                 </p>
               </a>
