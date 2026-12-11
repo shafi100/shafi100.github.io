@@ -1,0 +1,18 @@
+---
+import AppLegalPage from '../../../components/apps/AppLegalPage.astro';
+import { apps, getAppSlug, type App } from '../../../data/apps';
+
+export function getStaticPaths() {
+  return apps
+    .filter((app) => app.dedicatedPage)
+    .map((app) => ({ params: { slug: getAppSlug(app) }, props: { app } }));
+}
+
+interface Props {
+  app: App;
+}
+
+const { app } = Astro.props;
+---
+
+<AppLegalPage {app} kind="tos" />

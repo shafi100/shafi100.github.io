@@ -1,0 +1,269 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../config';
+import { getAppSlug, type App } from '../../data/apps';
+
+/**
+ * Auto-generated privacy policy / terms of service for a flagged app.
+ * The boilerplate is shared — per-app personalization (name, contact email,
+ * processors, extra collection bullets, governing law) comes from the app's
+ * entry in src/data/apps.ts, so new apps get legal pages for free.
+ */
+export interface Props {
+  app: App;
+  kind: 'privacy' | 'tos';
+}
+
+const { app, kind } = Astro.props;
+const slug = getAppSlug(app);
+const isPrivacy = kind === 'privacy';
+const heading = isPrivacy ? 'Privacy Policy' : 'Terms of Service';
+const supportEmail = SITE.email;
+const governingLaw = app.legal?.governingLaw ?? 'Bangladesh';
+const updated = app.legal?.updated;
+const updatedLabel = updated
+  ? new Date(`${updated}T00:00:00Z`).toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+      timeZone: 'UTC',
+    })
+  : undefined;
+
+interface Section {
+  heading: string;
+  paragraphs?: string[];
+  bullets?: string[];
+  /** paragraph rendered after the bullets */
+  footnote?: string;
+}
+
+const privacySections: Section[] = [
+  {
+    heading: 'Overview',
+    paragraphs: [
+      `This Privacy Policy describes how ${app.name} ("the app") handles information when you use it. The app is developed and operated by ${SITE.name} ("I", "me"). If anything here is unclear, or you want to exercise your rights, email me at ${supportEmail} — I read every message.`,
+    ],
+  },
+  {
+    heading: 'Data we collect',
+    bullets: [
+      'Information you provide — for example your name, email address or other details you enter when signing up, or when you contact me for support.',
+      'Content you create, store or sync through the app.',
+      'Basic technical and diagnostic data — such as device type, operating system version and crash reports — used to keep the app stable and secure.',
+      ...(app.legal?.collects ?? []),
+    ],
+  },
+  {
+    heading: 'How your data is used',
+    bullets: [
+      'To operate the app and provide its core features.',
+      'To keep your account and data secure.',
+      'To respond to your questions and support requests.',
+      'To understand how the app is used and improve it.',
+    ],
+    footnote: 'I do not sell your personal data, and I do not use it for third-party advertising.',
+  },
+  {
+    heading: 'Third-party services',
+    ...(app.legal?.processors?.length
+      ? {
+          paragraphs: [
+            `${app.name} relies on the following third-party services to run. They process data on my behalf, under their own privacy policies:`,
+          ],
+          bullets: app.legal.processors.map((p) => `${p.name} — ${p.purpose}.`),
+        }
+      : {
+          paragraphs: [
+            'The app may rely on a small number of infrastructure providers — such as hosting, authentication or crash-reporting services — that process limited data on my behalf under their own privacy policies.',
+          ],
+        }),
+  },
+  {
+    heading: 'Data retention & deletion',
+    paragraphs: [
+      `Your data is kept only as long as needed to provide the app's features, or as required by law. You can ask me to delete your data at any time: email ${supportEmail} with the subject "${app.name} data deletion" and I will take care of it.`,
+    ],
+  },
+  {
+    heading: 'Permissions',
+    paragraphs: [
+      'The app requests only the permissions it needs to work — for example network access for syncing. Which permissions you see depends on your device and operating system, and you can review or revoke them at any time in your device settings.',
+    ],
+  },
+  {
+    heading: "Children's privacy",
+    paragraphs: [
+      `${app.name} is not directed at children under 13, and I do not knowingly collect personal information from them. If you believe a child has provided personal information through the app, contact me and I will delete it.`,
+    ],
+  },
+  {
+    heading: 'Security',
+    paragraphs: [
+      'I take reasonable technical and organizational measures to protect your data. No method of transmission or storage is completely secure, so I cannot guarantee absolute security — but anything that puts your data at risk is taken seriously and handled promptly.',
+    ],
+  },
+  {
+    heading: 'Your rights',
+    paragraphs: [
+      `Depending on where you live, you may have the right to access, correct or delete your personal data, or to object to or restrict its processing. To exercise any of these rights, email ${supportEmail} — I respond to every request.`,
+    ],
+  },
+  {
+    heading: 'Changes to this policy',
+    paragraphs: [
+      `I may update this policy as the app evolves. The date at the top shows when it was last revised; continued use of ${app.name} after a change means you accept the updated policy.`,
+    ],
+  },
+];
+
+const tosSections: Section[] = [
+  {
+    heading: 'Acceptance of terms',
+    paragraphs: [
+      `By downloading, accessing or using ${app.name} ("the app"), you agree to these Terms of Service. If you do not agree, please do not use the app. The app is developed and operated by ${SITE.name} ("I", "me").`,
+    ],
+  },
+  {
+    heading: 'License',
+    paragraphs: [
+      `I grant you a personal, non-exclusive, non-transferable, revocable license to use ${app.name} for its intended purpose, for as long as your access remains valid. You may not resell, redistribute or sublicense the app.`,
+    ],
+  },
+  {
+    heading: 'Acceptable use',
+    bullets: [
+      'Do not use the app for any unlawful purpose.',
+      'Do not attempt to reverse engineer, decompile or extract the app\u2019s source code, except where such a restriction is prohibited by law.',
+      'Do not interfere with or disrupt the app, its infrastructure, or other users\u2019 ability to use it.',
+      'Do not misuse any access you have been granted — access is granted individually and can be revoked if abused.',
+    ],
+  },
+  {
+    heading: 'Your content',
+    paragraphs: [
+      `You keep ownership of any content you create, store or sync through the app. You grant me the limited right to store, process and transmit that content solely as needed to provide the app's features. You are responsible for the content you store and for keeping your credentials safe.`,
+    ],
+  },
+  {
+    heading: 'Intellectual property',
+    paragraphs: [
+      `The app itself — including its code, design, branding and all related rights — remains the property of ${SITE.name}. Nothing in these terms transfers ownership to you.`,
+    ],
+  },
+  {
+    heading: 'Third-party services',
+    paragraphs: [
+      'The app may rely on third-party services (such as hosting or authentication providers). Those services are governed by their own terms, and I am not responsible for their availability or actions.',
+    ],
+  },
+  {
+    heading: 'Availability and changes',
+    paragraphs: [
+      'I work on the app continuously. Features may be added, changed or removed, and — particularly where access is granted individually — access may be suspended or ended. Where feasible, I will give advance notice of changes that materially affect you.',
+    ],
+  },
+  {
+    heading: 'Disclaimer of warranties',
+    paragraphs: [
+      'The app is provided "as is" and "as available", without warranties of any kind, express or implied — including fitness for a particular purpose, accuracy and uninterrupted availability. You use the app at your own risk.',
+    ],
+  },
+  {
+    heading: 'Limitation of liability',
+    paragraphs: [
+      'To the maximum extent permitted by law, I will not be liable for any indirect, incidental, special, consequential or punitive damages — including lost data, lost profits or business interruption — arising from your use of, or inability to use, the app.',
+    ],
+  },
+  {
+    heading: 'Termination',
+    paragraphs: ['If you breach these terms, your right to use the app ends immediately. You can stop using the app at any time.'],
+  },
+  {
+    heading: 'Governing law',
+    paragraphs: [
+      `These terms are governed by the laws of ${governingLaw}, excluding its conflict-of-law rules. Any dispute will be handled in the courts of ${governingLaw}.`,
+    ],
+  },
+  {
+    heading: 'Changes to these terms',
+    paragraphs: [
+      'I may revise these terms from time to time. The date at the top shows the current version; continuing to use the app after a revision means you accept the updated terms.',
+    ],
+  },
+];
+
+const sections = isPrivacy ? privacySections : tosSections;
+const title = `${app.name} — ${heading}`;
+const description = isPrivacy
+  ? `How the ${app.name} app handles your data.`
+  : `The terms that apply to your use of the ${app.name} app.`;
+---
+
+<BaseLayout title={title} description={description}>
+  <article class="mx-auto max-w-3xl">
+    <a href={`/apps/${slug}/`} class="text-sm font-medium text-accent-600 hover:underline dark:text-accent-400">← {app.name}</a>
+
+    <header class="mt-6">
+      <p class="kicker text-accent-600 dark:text-accent-400">Legal · {app.name}</p>
+      <h1 class="mt-3 text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl dark:text-zinc-50">{heading}</h1>
+      {
+        updatedLabel && (
+          <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-400">Last updated {updatedLabel}</p>
+        )
+      }
+    </header>
+
+    {
+      sections.map((section) => (
+        <section class="mt-10">
+          <h2 class="text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">{section.heading}</h2>
+          {section.paragraphs?.map((paragraph) => (
+            <p class="mt-3 leading-relaxed text-zinc-700 dark:text-zinc-300">{paragraph}</p>
+          ))}
+          {section.bullets && (
+            <ul class="mt-3 space-y-2.5">
+              {section.bullets.map((bullet) => (
+                <li class="flex gap-3 leading-relaxed text-zinc-700 dark:text-zinc-300">
+                  <span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-500 dark:bg-accent-400" aria-hidden="true" />
+                  {bullet}
+                </li>
+              ))}
+            </ul>
+          )}
+          {section.footnote && <p class="mt-3 leading-relaxed text-zinc-700 dark:text-zinc-300">{section.footnote}</p>}
+        </section>
+      ))
+    }
+
+    <section class="mt-10">
+      <h2 class="text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">Contact</h2>
+      <p class="mt-3 leading-relaxed text-zinc-700 dark:text-zinc-300">
+        Questions about this {isPrivacy ? 'policy' : 'agreement'}? Email me at{' '}
+        <a
+          href={`mailto:${supportEmail}?subject=${encodeURIComponent(`${app.name} ${heading}`)}`}
+          class="font-medium text-accent-600 hover:underline dark:text-accent-400"
+        >
+          {supportEmail}
+        </a>.
+      </p>
+    </section>
+
+    <nav class="mt-12 flex gap-6 border-t border-zinc-200 pt-6 text-sm dark:border-zinc-800" aria-label="Legal pages">
+      <a
+        href={`/apps/${slug}/privacy-policy/`}
+        class:list={['font-medium hover:underline', isPrivacy ? 'text-zinc-900 dark:text-zinc-100' : 'text-accent-600 dark:text-accent-400']}
+        aria-current={isPrivacy ? 'page' : undefined}
+      >
+        Privacy Policy
+      </a>
+      <a
+        href={`/apps/${slug}/tos/`}
+        class:list={['font-medium hover:underline', !isPrivacy ? 'text-zinc-900 dark:text-zinc-100' : 'text-accent-600 dark:text-accent-400']}
+        aria-current={!isPrivacy ? 'page' : undefined}
+      >
+        Terms of Service
+      </a>
+    </nav>
+  </article>
+</BaseLayout>

@@ -1,5 +1,6 @@
 import { getCollection } from 'astro:content';
 import { SITE, SOCIALS } from '../config';
+import { apps, getAppSlug } from '../data/apps';
 
 // /llms.txt — the llms.txt convention: a curated, LLM-friendly index of the site.
 // Spec: https://llmstxt.org
@@ -25,7 +26,10 @@ export async function GET({ site }) {
     `- [Case studies](${base}/work/): four deep dives — team recovery, reporting platform, DataLake ingestion, reliability — each with context, problem, actions, results and a "what I would do differently" retrospective. Raw markdown: ${base}/work/<slug>.md`,
     `- [Résumé](${base}/cv/): printable résumé generated from the same source data as the site.`,
     `- [Products](${base}/products/): everything shipped — MyDokan (live, distributed privately, email for access), the AI-agent tooling (loop, portfolio MCP), open source and client platform work (TestReach, Doctor Dekhao, Hida.travel, Ota.com, DuPlate, DuWholesale).`,
-    `- [Apps](${base}/apps/): the apps I've built, each with a short description and a link.`,
+    `- [Apps](${base}/apps/): the apps I've built. Apps with their own pages have a landing page plus privacy policy and terms of service.`,
+    ...apps
+      .filter((a) => a.dedicatedPage)
+      .map((a) => `  - [${a.name}](${base}/apps/${getAppSlug(a)}/): ${a.description}`),
     `- [Blog](${base}/blog/): technical articles. Raw markdown for each post: ${base}/blog/<slug>.md`,
     `- [Tools](${base}/tools/): the full portfolio MCP tool inventory and the interactive Jest Error Viewer.`,
     '',
