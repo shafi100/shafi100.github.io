@@ -48,7 +48,8 @@ export interface App {
   features?: AppFeature[];
   /** CTA buttons on the landing page; defaults to one button built from `url` */
   links?: { label: string; url: string }[];
-  /** per-app overrides for the auto-generated privacy policy and terms */
+  /** per-app overrides for the auto-generated privacy policy and terms —
+   *  or drop full documents at src/data/legal/<slug>/{privacy-policy,terms-of-service}.md */
   legal?: AppLegal;
 }
 
@@ -98,7 +99,7 @@ export const apps: App[] = [
       {
         title: 'Private by design',
         description:
-          'End-to-end encryption (ECDH P-256 + AES-256-GCM) for everything the couple shares, with one-time pairing via QR code and a safety code you compare out loud.',
+          'End-to-end encryption (X25519 + AES-256-GCM) for everything the couple shares, with one-time pairing via QR code and a safety code you compare out loud.',
       },
       {
         title: 'Chat, stories & memories',
