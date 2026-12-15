@@ -1,12 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { apps, getAppSlug } from '../data/apps';
-
-const statusStyles: Record<string, string> = {
-  Live: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300',
-  'In development': 'bg-accent-100 text-accent-800 dark:bg-accent-900/50 dark:text-accent-300',
-  'Coming soon': 'bg-zinc-200/70 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400',
-};
+import { apps, getAppSlug, statusStyles, statusStyleFallback } from '../data/apps';
 ---
 
 <BaseLayout title="Apps — Md Abdullahil Shafi" description="Apps I've built — each with a short description and a link.">
@@ -25,9 +19,9 @@ const statusStyles: Record<string, string> = {
             const dedicated = Boolean(app.dedicatedPage);
             const href = dedicated ? `/apps/${getAppSlug(app)}/` : app.url;
             const external = !dedicated && app.url.startsWith('http');
-            const cardImage = app.images?.[0] ?? app.image;
+            const cardImage = app.cardImage ?? app.images?.[0] ?? app.image;
             const statusChip = app.status
-              ? (statusStyles[app.status] ?? 'bg-zinc-200/70 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400')
+              ? (statusStyles[app.status] ?? statusStyleFallback)
               : undefined;
             return (
               <a

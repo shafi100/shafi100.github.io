@@ -32,6 +32,10 @@ export interface App {
   image?: string;
   /** multiple screenshots for the landing-page gallery; the first doubles as the card image */
   images?: string[];
+  /** optional card-only image (e.g. a 16:9 crop); defaults to the first screenshot */
+  cardImage?: string;
+  /** optional app icon for the landing-page hero; falls back to a monogram tile */
+  icon?: string;
   /** URL segment for the dedicated pages; defaults to the name kebab-cased ("MyDokan" → "mydokan") */
   slug?: string;
   /** generate /apps/<slug>/ with privacy-policy and tos pages; without it the /apps grid links straight to `url` */
@@ -63,6 +67,16 @@ export function getAppSlug(app: App): string {
       .replace(/^-+|-+$/g, '')
   );
 }
+
+/** status chip colours, shared by the /apps grid and each app's landing page */
+export const statusStyles: Record<string, string> = {
+  Live: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300',
+  'In development': 'bg-accent-100 text-accent-800 dark:bg-accent-900/50 dark:text-accent-300',
+  'Coming soon': 'bg-zinc-200/70 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400',
+};
+
+/** fallback for an unlisted status */
+export const statusStyleFallback = 'bg-zinc-200/70 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400';
 
 /**
  * The single file to edit when apps change:
@@ -134,16 +148,85 @@ export const apps: App[] = [
     },
   },
   {
+    name: 'Syncro',
+    dedicatedPage: true,
+    description:
+      'An offline-first, context-aware reminder app — reminders fire only when your place, time and calendar conditions all match. Private by design, no account.',
+    url: `mailto:${SITE.email}?subject=Syncro`,
+    cardImage: '/images/apps/syncro/card.png',
+    images: [
+      '/images/apps/syncro/01-home.png',
+      '/images/apps/syncro/02-composer.png',
+      '/images/apps/syncro/03-place-picker.png',
+      '/images/apps/syncro/04-settings.png',
+    ],
+    tagline:
+      'Not at 3 PM. Not at your office. Only when you can act — Syncro fires when every part of your reminder is actually true.',
+    status: 'Live',
+    platforms: ['Android'],
+    about: [
+      'Syncro is a context-aware reminder app: it fires only when every part of your reminder is actually true — you are at Walmart AND the time window is open — instead of buzzing you at your desk at 3 PM. Combine places, recurring time windows and calendar free/busy — OR within a group, AND across groups.',
+      'It is private by design: reminders and places live on your phone in an encrypted database, location never leaves the device, and there is no account, no ads and no trackers. The free version keeps up to 5 places and 5 active reminders; Premium (unlimited places, sync, call triggers) is coming soon. v1.0 is out — Play listing coming soon, ask for a build.',
+    ],
+    features: [
+      {
+        title: 'Context-aware triggers',
+        description:
+          'Places, time windows and calendar availability must all match before a reminder fires. OR within a group, AND across groups — done properly.',
+      },
+      {
+        title: 'Natural-language entry',
+        description:
+          'Type "Remind me to buy milk when I leave work tomorrow at 5" and Syncro builds the reminder — title, place, time and all.',
+      },
+      {
+        title: 'Map-based place picker',
+        description:
+          'Pick places on an OpenStreetMap map with a live geofence radius preview — from relaxed (fires while driving past) to strict.',
+      },
+      {
+        title: 'Calendar-aware',
+        description:
+          'Free/busy conditions act as another trigger group — reminders wait out meetings and fire when you are actually free.',
+      },
+      {
+        title: 'Contextual snooze',
+        description:
+          'Snooze until you get somewhere — “remind me when I get home” — or for a set time. History keeps every past reminder one tap away.',
+      },
+      {
+        title: 'Trust dashboard',
+        description:
+          'See which saved places are armed, which geofence registrations are failing and why, and control the re-fire cadence yourself.',
+      },
+      {
+        title: 'Reusable templates',
+        description:
+          'Save places, recurring time windows and whole reminder templates for one-tap creation next time.',
+      },
+      {
+        title: 'Private by design',
+        description:
+          'SQLCipher-encrypted local database with hardware-backed keys, no account, no ads, no trackers. Optional diagnostics are local, inspectable and off by default.',
+      },
+    ],
+    links: [{ label: 'Ask about Syncro', url: `mailto:${SITE.email}?subject=Syncro` }],
+    legal: {
+      updated: '2026-12-11',
+    },
+  },
+  {
     name: 'Zikr',
     dedicatedPage: true,
     description:
       'An Islamic dhikr practice tracker — customizable zikr lists, routines for set times, and goals with progress — built as a calm, installable web app.',
     url: 'https://zikr.shafi.me',
+    cardImage: '/images/apps/zikr/card.png',
     images: [
+      '/images/apps/zikr/welcome.png',
       '/images/apps/zikr/home.png',
       '/images/apps/zikr/tasbeeh.png',
       '/images/apps/zikr/progress.png',
-      '/images/apps/zikr/welcome.png',
     ],
     tagline: 'A sanctuary for your spiritual practice — track your dhikr with simplicity and focus.',
     status: 'Live',
@@ -186,6 +269,7 @@ export const apps: App[] = [
     description:
       'An offline-first exercise plan app — build workout plans, run guided sessions with voice announcements, and track your weekly rhythm. Installable PWA.',
     url: 'https://pulse.shafi100.workers.dev',
+    cardImage: '/images/apps/pulse/card.png',
     images: [
       '/images/apps/pulse/01-home.png',
       '/images/apps/pulse/02-workout.png',
@@ -232,6 +316,112 @@ export const apps: App[] = [
         'Workout plans, history and settings you create, which are stored locally in your browser.',
       ],
     },
+  },
+  {
+    name: 'Ledger',
+    dedicatedPage: true,
+    description:
+      'A personal transactions tracker — money and goods you lend or borrow with each person, partial repayments, return dates and a full history.',
+    url: 'https://ledger.shafi.me',
+    cardImage: '/images/apps/ledger/card.png',
+    images: [
+      '/images/apps/ledger/01-hero.png',
+      '/images/apps/ledger/02-features.png',
+      '/images/apps/ledger/03-pricing.png',
+      '/images/apps/ledger/04-register.png',
+    ],
+    tagline: 'Never forget who owes what — track what you lend and borrow with each person, in one place.',
+    status: 'Live',
+    platforms: ['Web', 'PWA'],
+    about: [
+      'Ledger is a personal transactions tracker: every money or goods exchange you have with each person lives in one place — people, entries, partial returns and reminders, with an optional return-by date. Cash in any currency, or items like books and tools with quantities.',
+      'Every record is scoped to your account at the database level (row-level security) — even platform administrators have no read access to your ledger. Free to use, installable as a web app, and available in English and Bengali.',
+    ],
+    features: [
+      {
+        title: 'One place per person',
+        description:
+          'Add the people you transact with — name, phone, notes — and keep every entry with the full history for each person.',
+      },
+      {
+        title: 'Money & goods',
+        description: 'Track cash in any currency, or items — books, tools, appliances — with quantities.',
+      },
+      {
+        title: 'Return dates & partial returns',
+        description:
+          'Set an optional return-by date; overdue entries are flagged automatically. Record partial returns — got 400 of 1,000 back? — and see exactly what remains.',
+      },
+      {
+        title: 'One-tap reminders',
+        description:
+          'Pro sends polite WhatsApp or SMS reminders through your own phone with one tap, and keeps a reminder history per entry.',
+      },
+    ],
+    links: [{ label: 'Open Ledger', url: 'https://ledger.shafi.me' }],
+    legal: {},
+  },
+  {
+    name: 'Efficient BCS Prostuti',
+    slug: 'bcs-prostuti',
+    dedicatedPage: true,
+    description:
+      'BCS preliminary preparation in Bangla — subject and chapter-wise MCQ practice, explanations and performance analytics, with no ads.',
+    url: `mailto:${SITE.email}?subject=Efficient%20BCS%20Prostuti`,
+    icon: '/images/apps/bcs-prostuti/icon.png',
+    cardImage: '/images/apps/bcs-prostuti/card.png',
+    images: [
+      '/images/apps/bcs-prostuti/01-home.png',
+      '/images/apps/bcs-prostuti/02-practice.png',
+      '/images/apps/bcs-prostuti/04-quiz-intro.png',
+      '/images/apps/bcs-prostuti/05-quiz-play.png',
+      '/images/apps/bcs-prostuti/06-result.png',
+      '/images/apps/bcs-prostuti/07-review.png',
+      '/images/apps/bcs-prostuti/08-performance.png',
+    ],
+    tagline:
+      'The full BCS preliminary journey in one app — practice by subject and chapter, learn from every explanation, and watch your weak areas turn into strengths.',
+    status: 'In development',
+    platforms: ['Android'],
+    about: [
+      'Efficient BCS Prostuti is a Bangla-first preparation app for the Bangladesh Civil Service exam. Practice MCQs by subject and chapter, review the reasoning behind every answer, and let your accuracy, timing and chapter-level progress build up into a clear picture of where you stand.',
+      'Build your own quiz from any subject, chapter and question count, or follow the recommended order. The app also keeps the full preliminary syllabus and a recommended book list, along with notices and scheduled tests from your coaching centre.',
+      'There are no ads or tracking SDKs. Sign in to keep your progress, and delete your account at any time in the app or by email. It is an independent study aid — not affiliated with the Bangladesh Public Service Commission (BPSC).',
+    ],
+    features: [
+      {
+        title: 'Subject & chapter practice',
+        description:
+          'Work through English, English literature, mathematics, general science, Bangladesh affairs, international affairs, geography, computer & IT, and mental ability — chapter by chapter.',
+      },
+      {
+        title: 'Custom quizzes',
+        description:
+          'Choose a subject, chapters and question count to build a practice set that fits the time you have.',
+      },
+      {
+        title: 'Answer explanations',
+        description:
+          'Review every question with the reasoning — why the right answer is right and where the wrong options go wrong.',
+      },
+      {
+        title: 'Performance analytics',
+        description:
+          'Accuracy, time per question, weak subjects and chapter-level progress, tracked across every session.',
+      },
+      {
+        title: 'Syllabus & books',
+        description:
+          'The complete preliminary syllabus, chapter topics and a recommended reading list in one place.',
+      },
+      {
+        title: 'Tests & notices',
+        description:
+          'Scheduled and model tests where your coaching centre runs them, plus notices with read receipts.',
+      },
+    ],
+    links: [{ label: 'Ask about BCS Prostuti', url: `mailto:${SITE.email}?subject=Efficient%20BCS%20Prostuti` }],
+    legal: { updated: '2026-12-12' },
   },
   {
     name: 'MyDokan',
