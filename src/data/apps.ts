@@ -113,7 +113,7 @@ export const apps: App[] = [
       {
         title: 'Private by design',
         description:
-          'End-to-end encryption (X25519 + AES-256-GCM) for everything the couple shares, with one-time pairing via QR code and a safety code you compare out loud.',
+          'End-to-end encryption (X25519 + AES-256-GCM) for everything the couple shares, with one-time pairing via QR code, a safety code you compare out loud, and an optional encrypted backup to a hidden folder in your own Google Drive.',
       },
       {
         title: 'Chat, stories & memories',
@@ -133,13 +133,16 @@ export const apps: App[] = [
     ],
     links: [{ label: 'Ask about Cool Couple', url: `mailto:${SITE.email}?subject=Cool%20Couple` }],
     legal: {
-      updated: '2026-12-11',
+      updated: '2026-12-16',
       processors: [
         {
           name: 'Supabase',
-          purpose: 'authentication and ephemeral message relay — content stays end-to-end encrypted',
+          purpose:
+            'authentication, ephemeral encrypted relay and private storage — content stays end-to-end encrypted',
         },
-        { name: 'Google Firebase', purpose: 'content-free push notifications ("knocks")' },
+        { name: 'Google Firebase', purpose: 'Crashlytics crash reports and content-free push notifications ("knocks")' },
+        { name: 'Google Drive', purpose: 'optional encrypted backup into a hidden app-data folder on your own Drive' },
+        { name: 'Google Play', purpose: 'app distribution' },
       ],
       collects: [
         'Content you share with your partner — messages, photos, voice notes, letters and memories — end-to-end encrypted on your device before it leaves it.',

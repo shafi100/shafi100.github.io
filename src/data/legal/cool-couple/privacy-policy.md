@@ -72,9 +72,13 @@ ships.
   and pairing from our servers, then deletes your authentication identity.
   Local app data (encrypted database, keys) is wiped on-device at the same
   time.
-- **Web deletion:** if you can no longer open the app, email
-  shafi.cse.buet@gmail.com with the subject "Cool Couple data deletion"
-  and I will delete your account and data.
+- **Web deletion:** if you can no longer open the app, use the [account
+  deletion page](/apps/cool-couple/delete-account/): email
+  shafi.cse.buet@gmail.com with the subject "Cool Couple data deletion".
+  Because that request can come from anyone, I first send a confirmation
+  code to the account's registered email — deletion happens only after
+  you reply with it (and then within 7 days). If you didn't request it,
+  doing nothing cancels it.
 - **Partner effect:** deleting your account ends the pairing; your
   partner's own account and their authored content are not deleted.
 - **Uninstall:** removing the app clears all local data inherently.
