@@ -24,7 +24,6 @@ We do not sell personal data. Limited processing happens with:
 
 - **Supabase** — authentication, database, and hosting (data processor).
 - **Google Play** — app distribution and platform services.
-- **Email or payment providers** — only if such a service is enabled and you use it.
 - **Law enforcement or regulators** — on a valid legal request.
 
 Providers operate under contracts and industry-standard security controls. Your data may be processed on servers outside Bangladesh.
@@ -35,7 +34,7 @@ Providers operate under contracts and industry-standard security controls. Your 
 - Server logs: generally up to 90 days.
 - Backups: up to 30 days, then removed in the normal cycle.
 - Payment/tax records: for the period required by applicable law.
-- Question reports: may be kept detached from your identity to improve content after account deletion.
+- Question reports: reports linked to your account are deleted with it.
 
 ## 5. Security
 
@@ -52,7 +51,7 @@ The App is not directed to users under 16. We do not knowingly collect personal 
 - Withdraw consent where applicable.
 - Raise a complaint.
 
-To delete your account, use **Profile → Delete account** in the app, or email [shafi.cse.buet@gmail.com](mailto:shafi.cse.buet@gmail.com) from your registered address with the subject “Account deletion request”. We verify ownership and delete the account and associated data within 7 days.
+To delete your account, use the [account deletion page](/apps/bcs-prostuti/delete-account/). You can also start from **Profile → Delete account** in the app, or email [shafi.cse.buet@gmail.com](mailto:shafi.cse.buet@gmail.com) from your registered address with the subject “Account deletion request”. We verify ownership and delete the account and associated data within 7 working days.
 
 ## 8. Cookies and tracking
 

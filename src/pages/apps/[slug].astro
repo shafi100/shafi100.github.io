@@ -18,6 +18,9 @@ const slug = getAppSlug(app);
 const links = app.links ?? [{ label: `Open ${app.name}`, url: app.url }];
 const screenshots = app.images ?? (app.image ? [app.image] : []);
 const statusChip = app.status ? (statusStyles[app.status] ?? statusStyleFallback) : undefined;
+// apps with a src/data/legal/<slug>/delete-account.md get a public deletion page
+const deletionDocs = import.meta.glob('../../data/legal/*/delete-account.md');
+const hasDeletionPage = Boolean(deletionDocs[`../../data/legal/${slug}/delete-account.md`]);
 // keep the gallery tidy: 4-across for four, 3-across for six, 4 otherwise
 const galleryCols =
   screenshots.length % 4 === 0
@@ -188,6 +191,15 @@ const jsonLd = [
           <span>Terms of Service</span>
           <span aria-hidden="true">→</span>
         </a>
+        {hasDeletionPage && (
+          <a
+            href={`/apps/${slug}/delete-account/`}
+            class="flex min-h-11 items-center justify-between gap-2 text-sm font-medium text-accent-600 hover:underline dark:text-accent-400 sm:min-h-0 sm:justify-start"
+          >
+            <span>Delete account</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        )}
       </div>
     </section>
   </article>

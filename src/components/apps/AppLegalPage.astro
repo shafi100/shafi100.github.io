@@ -15,21 +15,25 @@ import { getAppSlug, type App } from '../../data/apps';
  */
 export interface Props {
   app: App;
-  kind: 'privacy' | 'tos';
+  kind: 'privacy' | 'tos' | 'delete-account';
 }
 
 const { app, kind } = Astro.props;
 const slug = getAppSlug(app);
 const isPrivacy = kind === 'privacy';
+const isDeletion = kind === 'delete-account';
 
 // full custom documents, picked up automatically by convention
 const legalDocs = import.meta.glob('../../data/legal/*/*.md', { eager: true }) as Record<
   string,
   { Content: any }
 >;
-const docKey = `../../data/legal/${slug}/${isPrivacy ? 'privacy-policy' : 'terms-of-service'}.md`;
+const docKey = `../../data/legal/${slug}/${isPrivacy ? 'privacy-policy' : isDeletion ? 'delete-account' : 'terms-of-service'}.md`;
 const CustomDoc = legalDocs[docKey]?.Content;
-const heading = isPrivacy ? 'Privacy Policy' : 'Terms of Service';
+// the "Delete account" nav link only points somewhere when the doc exists
+const deletionDocs = import.meta.glob('../../data/legal/*/delete-account.md');
+const hasDeletionDoc = Boolean(deletionDocs[`../../data/legal/${slug}/delete-account.md`]);
+const heading = isPrivacy ? 'Privacy Policy' : isDeletion ? 'Delete your account and data' : 'Terms of Service';
 const supportEmail = SITE.email;
 const governingLaw = app.legal?.governingLaw ?? 'Bangladesh';
 const updated = app.legal?.updated;
@@ -209,7 +213,9 @@ const sections = isPrivacy ? privacySections : tosSections;
 const title = `${app.name} — ${heading}`;
 const description = isPrivacy
   ? `How the ${app.name} app handles your data.`
-  : `The terms that apply to your use of the ${app.name} app.`;
+  : isDeletion
+    ? `How to delete your ${app.name} account and data.`
+    : `The terms that apply to your use of the ${app.name} app.`;
 ---
 
 <BaseLayout title={title} description={description}>
@@ -233,7 +239,7 @@ const description = isPrivacy
           prose-a:text-accent-600 prose-a:decoration-accent-300 prose-a:underline-offset-2 dark:prose-a:text-accent-400">
           <CustomDoc />
         </div>
-      ) : (
+      ) : isDeletion ? null : (
         <>
           {sections.map((section) => (
             <section class="mt-10">
@@ -258,7 +264,7 @@ const description = isPrivacy
           <section class="mt-10">
             <h2 class="text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">Contact</h2>
             <p class="mt-3 leading-relaxed text-zinc-700 dark:text-zinc-300">
-              Questions about this {isPrivacy ? 'policy' : 'agreement'}? Email me at{' '}
+              Questions about this {isDeletion ? 'process' : isPrivacy ? 'policy' : 'agreement'}? Email me at{' '}
               <a
                 href={`mailto:${supportEmail}?subject=${encodeURIComponent(`${app.name} ${heading}`)}`}
                 class="font-medium text-accent-600 hover:underline dark:text-accent-400"
@@ -281,11 +287,20 @@ const description = isPrivacy
       </a>
       <a
         href={`/apps/${slug}/tos/`}
-        class:list={['font-medium hover:underline', !isPrivacy ? 'text-zinc-900 dark:text-zinc-100' : 'text-accent-600 dark:text-accent-400']}
-        aria-current={!isPrivacy ? 'page' : undefined}
+        class:list={['font-medium hover:underline', !isPrivacy && !isDeletion ? 'text-zinc-900 dark:text-zinc-100' : 'text-accent-600 dark:text-accent-400']}
+        aria-current={!isPrivacy && !isDeletion ? 'page' : undefined}
       >
         Terms of Service
       </a>
+      {hasDeletionDoc && (
+        <a
+          href={`/apps/${slug}/delete-account/`}
+          class:list={['font-medium hover:underline', isDeletion ? 'text-zinc-900 dark:text-zinc-100' : 'text-accent-600 dark:text-accent-400']}
+          aria-current={isDeletion ? 'page' : undefined}
+        >
+          Delete account
+        </a>
+      )}
     </nav>
   </article>
 </BaseLayout>

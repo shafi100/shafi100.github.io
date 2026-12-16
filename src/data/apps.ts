@@ -102,7 +102,7 @@ export const apps: App[] = [
       '/images/apps/cool-couple/06-pulse.png',
     ],
     tagline:
-      'A safe and special space for the special relationship — your private world, for two.',
+      'A safe, special space for your relationship — a private world for two.',
     status: 'Live',
     platforms: ['Android'],
     about: [
@@ -128,7 +128,7 @@ export const apps: App[] = [
       {
         title: 'The Pulse',
         description:
-          'The small things you do most days — morning coffee together — tracked as a shared rhythm that stays strong, and never dies when days are missed.',
+          'The small things you do most days — morning coffee together — tracked as a shared rhythm that stays strong, even when life gets in the way.',
       },
     ],
     links: [{ label: 'Ask about Cool Couple', url: `mailto:${SITE.email}?subject=Cool%20Couple` }],
@@ -151,7 +151,7 @@ export const apps: App[] = [
     name: 'Syncro',
     dedicatedPage: true,
     description:
-      'An offline-first, context-aware reminder app — reminders fire only when your place, time and calendar conditions all match. Private by design, no account.',
+      'An offline-first, context-aware reminder app — it fires only when your place, time and calendar conditions all match. Private by design, no account.',
     url: `mailto:${SITE.email}?subject=Syncro`,
     cardImage: '/images/apps/syncro/card.png',
     images: [
@@ -219,7 +219,7 @@ export const apps: App[] = [
     name: 'Zikr',
     dedicatedPage: true,
     description:
-      'An Islamic dhikr practice tracker — customizable zikr lists, routines for set times, and goals with progress — built as a calm, installable web app.',
+      'An Islamic dhikr practice tracker — custom adhkar lists, routines for set times, and plans with streaks and weekly progress — built as a calm, installable web app.',
     url: 'https://zikr.shafi.me',
     cardImage: '/images/apps/zikr/card.png',
     images: [
@@ -267,7 +267,7 @@ export const apps: App[] = [
     name: 'Pulse',
     dedicatedPage: true,
     description:
-      'An offline-first exercise plan app — build workout plans, run guided sessions with voice announcements, and track your weekly rhythm. Installable PWA.',
+      'An offline-first exercise plan app — build workout plans, run guided sessions with voice announcements, and track your weekly rhythm. Free and open source.',
     url: 'https://pulse.shafi100.workers.dev',
     cardImage: '/images/apps/pulse/card.png',
     images: [
@@ -421,35 +421,122 @@ export const apps: App[] = [
       },
     ],
     links: [{ label: 'Ask about BCS Prostuti', url: `mailto:${SITE.email}?subject=Efficient%20BCS%20Prostuti` }],
-    legal: { updated: '2026-12-12' },
+    legal: { updated: '2026-12-15' },
+  },
+  {
+    name: 'Efficient HSC Prostuti',
+    slug: 'hsc-prostuti',
+    dedicatedPage: true,
+    description:
+      'HSC (classes 11–12) preparation in Bangla — subject and chapter-wise MCQ practice, explanations and performance analytics, with no ads.',
+    url: `mailto:${SITE.email}?subject=Efficient%20HSC%20Prostuti`,
+    icon: '/images/apps/hsc-prostuti/icon.png',
+    cardImage: '/images/apps/hsc-prostuti/card.png',
+    images: [
+      '/images/apps/hsc-prostuti/01-home.png',
+      '/images/apps/hsc-prostuti/02-practice.png',
+      '/images/apps/hsc-prostuti/04-quiz-intro.png',
+      '/images/apps/hsc-prostuti/05-quiz-play.png',
+      '/images/apps/hsc-prostuti/06-result.png',
+      '/images/apps/hsc-prostuti/07-review.png',
+      '/images/apps/hsc-prostuti/08-performance.png',
+    ],
+    tagline:
+      'From subject-wise practice to fixing weak chapters — the whole HSC preparation journey in one app.',
+    status: 'In development',
+    platforms: ['Android'],
+    about: [
+      'Efficient HSC Prostuti is a Bangla-first preparation app for the HSC (classes 11–12) exams. Practice MCQs by subject and chapter, review the reasoning behind every answer, and let your accuracy, timing and chapter-level progress build up into a clear picture of where you stand.',
+      'Build your own quiz from any subject, chapter and question count — Bangla 2nd Paper, ICT, Physics (both papers) and Biology (both papers). Chapter-level results show which chapters need another pass, so revision time goes where it matters.',
+      'There are no ads or tracking SDKs. Sign in to keep your progress, and delete your account at any time in the app or by email. It is an independent study aid — not affiliated with the NCTB, the Ministry of Education, or any education board.',
+    ],
+    features: [
+      {
+        title: 'Subject & chapter practice',
+        description:
+          'Work through Bangla 2nd Paper, ICT, Physics (both papers) and Biology (both papers) — chapter by chapter.',
+      },
+      {
+        title: 'Custom quizzes',
+        description:
+          'Choose a subject, chapters and question count to build a practice set that fits the time you have.',
+      },
+      {
+        title: 'Answer explanations',
+        description:
+          'Review every question with the reasoning — why the right answer is right and where the wrong options go wrong.',
+      },
+      {
+        title: 'Performance analytics',
+        description:
+          'Accuracy, time per question, weak subjects and chapter-level progress, tracked across every session.',
+      },
+      {
+        title: 'Chapter-level results',
+        description:
+          'See which chapters are weakest and which are solid, at a glance, and revise the ones that need it.',
+      },
+      {
+        title: 'No ads',
+        description:
+          'No advertising or third-party tracking SDKs, and no ad ID, location or contact permissions.',
+      },
+    ],
+    links: [{ label: 'Ask about HSC Prostuti', url: `mailto:${SITE.email}?subject=Efficient%20HSC%20Prostuti` }],
+    legal: { updated: '2026-12-15' },
   },
   {
     name: 'MyDokan',
     dedicatedPage: true,
     description:
-      'A Flutter/Android product I own end to end — from user conversations to code, deployment, support and marketing. Distributed privately.',
+      'An offline-first POS and inventory app for small shops — billing, stock, customer dues and daily expenses, synced when you are back online.',
     url: `mailto:${SITE.email}?subject=MyDokan%20access`,
+    icon: '/images/apps/mydokan/icon.png',
+    cardImage: '/images/apps/mydokan/card.png',
+    images: [
+      '/images/apps/mydokan/01-sell.png',
+      '/images/apps/mydokan/02-cart.png',
+      '/images/apps/mydokan/03-payment.png',
+    ],
     tagline:
-      'A Flutter/Android product built and operated end to end by a single person — from user conversations to code, deployment, support and marketing.',
+      'Run your shop with or without the internet — billing, stock, dues and expenses in one offline-first app.',
     status: 'Live',
     platforms: ['Android'],
     about: [
-      'MyDokan is a product where I operate as CEO / Chief of Everything, owning the complete product lifecycle: talking directly with users, identifying problems and opportunities, planning and prioritizing features, designing and implementing solutions, and running the day-to-day operation.',
-      'It is built with Flutter and Dart on Android, backed by Supabase for authentication and data, and is distributed privately — if you would like a walkthrough or access, just ask.',
+      'MyDokan is an offline-first point-of-sale and inventory app for small retail shops, pharmacies and wholesalers. Ring up a sale in seconds, track stock with low-stock alerts, record customer dues (baki), log daily expenses and see how the day actually went — all without a connection.',
+      'Sync happens automatically when the internet returns, so the shop keeps running on one phone and still reaches the cloud. Products support English and Bangla names, and owners and sales staff work from the same store with role-based access.',
+      'I own the whole product: talking to shopkeepers, deciding what to build, designing and shipping it in Flutter/Dart on Android with Supabase behind it. It is distributed privately — ask if you would like a walkthrough or access.',
     ],
     features: [
       {
+        title: 'Fast point of sale',
+        description:
+          'Search by name, code or barcode, adjust price and discount, take cash or bKash, and share a clean receipt. Unfinished sales stay as drafts.',
+      },
+      {
+        title: 'Inventory & low stock',
+        description:
+          'Track products with purchase and selling prices, stock in, low-stock thresholds and out-of-stock filters — with stock history and soft-delete recovery.',
+      },
+      {
+        title: 'Customer dues (baki)',
+        description:
+          'See every customer’s balance and purchase history, and record full or partial due collections in a tap.',
+      },
+      {
+        title: 'Expenses & reports',
+        description:
+          'Log daily expenses, suppliers and returns, then review daily and monthly sales, profit and your best-selling items.',
+      },
+      {
+        title: 'Offline-first sync',
+        description:
+          'Everything works on-device first; changes sync to the cloud whenever a connection returns, with export/import backups in Settings.',
+      },
+      {
         title: 'Owned end to end',
         description:
-          'Product discovery, architecture, development, deployment, support and marketing — the whole loop, run by one person.',
-      },
-      {
-        title: 'Modern stack',
-        description: 'Flutter and Dart on Android, with Supabase handling authentication, data and hosting.',
-      },
-      {
-        title: 'Distributed privately',
-        description: 'Access is granted individually. Email me for a walkthrough or an invite.',
+          'Product discovery, design, Flutter development, deployment, support and marketing — the whole loop, run by one person.',
       },
     ],
     links: [{ label: 'Request access', url: `mailto:${SITE.email}?subject=MyDokan%20access` }],
@@ -461,7 +548,10 @@ export const apps: App[] = [
   {
     name: 'Jest Error Viewer',
     description:
-      'A web tool that turns Jest failure output into a readable, filterable view — no more squinting at walls of red terminal text.',
+      'Paste a Jest assertion error and get expected vs. received parsed, pretty-printed and diffed — no more squinting at a wall of red terminal text.',
     url: '/tools/jest-error-viewer/',
+    cardImage: '/images/apps/jest-error-viewer/card.png',
+    status: 'Live',
+    platforms: ['Web'],
   },
 ];
