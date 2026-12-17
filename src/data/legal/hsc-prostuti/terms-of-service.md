@@ -25,7 +25,7 @@ We grant you a limited, non-exclusive, non-transferable licence to use the App f
 
 Server intrusion, unauthorized data collection, disrupting normal operation, exam cheating, or harming other users is prohibited. Violations may lead to suspension or closure of your account.
 
-## 6. Premium codes
+## 6. Premium codes (if applicable)
 
 Any code or access pass is personal, non-transferable, and has no cash value. It may be revoked for abuse, fraud, or breach of these terms. There are no in-app payments.
 

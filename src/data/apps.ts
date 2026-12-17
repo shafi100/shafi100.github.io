@@ -486,7 +486,7 @@ export const apps: App[] = [
       },
     ],
     links: [{ label: 'Ask about HSC Prostuti', url: `mailto:${SITE.email}?subject=Efficient%20HSC%20Prostuti` }],
-    legal: { updated: '2026-12-15' },
+    legal: { updated: '2026-12-16' },
   },
   {
     name: 'MyDokan',
